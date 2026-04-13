@@ -1,0 +1,13 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Notice extends Model
+{
+    protected $fillable = ['title','content','audience','created_by','is_active','expires_at'];
+    protected $casts = ['is_active' => 'boolean', 'expires_at' => 'datetime'];
+
+    public function creator() { return $this->belongsTo(User::class, 'created_by'); }
+}
