@@ -34,13 +34,14 @@ class DashboardController extends Controller
                 'subjects.id   as subject_id',
                 'subjects.name as subject_name',
                 'subjects.name_sw as subject_name_sw',
-                'subjects.level_type',
+                'subjects.id   as subject_id',
+                'subjects.name as subject_name',
+                'subjects.name_sw as subject_name_sw',
+
                 'streams.id    as stream_id',
                 'streams.name  as stream_name',
-                'streams.combination',
                 'classes.id    as class_id',
-                'classes.name  as class_name',
-                'classes.level_type as class_level'
+                'classes.name  as class_name'
             )
             ->orderBy('classes.level')->orderBy('streams.name')
             ->get()->toArray();

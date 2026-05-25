@@ -96,18 +96,16 @@ class ResultController extends Controller
 
             $marksVal = (float) $marks;
 
-            $gradeData = $levelType === 'a_level'
-                ? $this->grading->getALevelGrade($marksVal)
-                : $this->grading->getOLevelGrade($marksVal);
+            $gradeData = $this->grading->getPrimaryGrade($marksVal);
 
-            Result::updateOrCreate(
+            $result = Result::updateOrCreate(
                 [
                     'student_id' => $studentId,
                     'exam_id'    => $request->exam_id,
                     'subject_id' => $request->subject_id,
+                    'stream_id'  => $request->stream_id,
                 ],
                 [
-                    'stream_id'   => $request->stream_id,
                     'marks'       => $marksVal,
                     'grade'       => $gradeData['grade'],
                     'grade_point' => $gradeData['point'],
@@ -115,6 +113,14 @@ class ResultController extends Controller
                 ]
             );
         }
+
+        // Recompute summaries for this exam+stream
+        $this->grading->computeStreamResults($request->stream_id, $request->exam_id);
+
+        return redirect()->route('teacher.results.index')
+            ->with('success', __('messages.marks_saved'));
+    }
+}
 
         // Recompute summaries for all students in this stream
         $this->grading->computeStreamResults($request->stream_id, $request->exam_id);

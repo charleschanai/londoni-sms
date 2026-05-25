@@ -8,13 +8,8 @@
     <div class="d-flex gap-2 flex-wrap">
         <span class="exam-meta-pill">
             <i class="bi bi-layers me-1"></i>
-            {{ $stream->schoolClass->level_type === 'o_level' ? 'O-Level' : 'A-Level' }}
+            {{ app()->getLocale() === 'sw' ? 'Shule ya Msingi' : 'Primary School' }}
         </span>
-        @if($stream->combination)
-        <span class="exam-meta-pill">
-            <i class="bi bi-collection me-1"></i>{{ strtoupper($stream->combination) }}
-        </span>
-        @endif
         @if($stream->classTeacher)
         <span class="exam-meta-pill">
             <i class="bi bi-person-workspace me-1"></i>{{ $stream->classTeacher->name }}
@@ -50,10 +45,8 @@
                             <span>{{ app()->getLocale() === 'sw' ? 'Mwalimu' : 'Teacher' }}</span>
                         </div>
                         @php
-                            $levelType       = $stream->schoolClass->level_type;
                             $assignedIds     = $stream->subjects->pluck('id')->toArray();
                             $assignedTeachers= $stream->subjects->pluck('pivot.teacher_id','id')->toArray();
-                            $filteredSubjects= $allSubjects->filter(fn($s) => $s->level_type === $levelType || $s->level_type === 'both');
                         @endphp
                         @foreach($filteredSubjects as $subject)
                         <div class="sa-row">

@@ -38,23 +38,16 @@
         .gb { display: inline-block; padding: 3px 10px; border-radius: 4px; font-weight: 700; font-size: 12px; }
         .gb-A { background: #dcfce7; color: #166534; }
         .gb-B { background: #dbeafe; color: #1e40af; }
-        .gb-C { background: #cffafe; color: #155e75; }
+        .gb-C { background: #ccfbf1; color: #155e75; }
         .gb-D { background: #fef9c3; color: #713f12; }
-        .gb-E, .gb-S { background: #f1f5f9; color: #475569; }
         .gb-F { background: #fee2e2; color: #991b1b; }
 
-        /* Summary box */
-        .rc-summary { margin-top: 20px; background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 1px solid #bfdbfe; border-radius: 10px; padding: 20px; }
-        .rc-summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center; }
-        .rss-item label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #3b82f6; }
-        .rss-item .rss-val { display: block; font-size: 24px; font-weight: 800; color: #1e3a8a; margin-top: 4px; }
-
-        /* Division */
-        .div-I    { color: #16a34a !important; }
-        .div-II   { color: #2563eb !important; }
-        .div-III  { color: #d97706 !important; }
-        .div-IV   { color: #dc2626 !important; }
-        .div-0    { color: #6b7280 !important; }
+        /* Performance Level */
+        .pl-Distinction { color: #16a34a !important; font-weight: 700; }
+        .pl-Merit       { color: #2563eb !important; font-weight: 700; }
+        .pl-Credit      { color: #d97706 !important; font-weight: 700; }
+        .pl-Pass        { color: #6b7280 !important; font-weight: 700; }
+        .pl-Fail        { color: #dc2626 !important; font-weight: 700; }
 
         /* Footer */
         .rc-footer { padding: 20px 32px; border-top: 1px solid #e2e8f0; }
@@ -93,7 +86,7 @@
         <div class="rc-header-inner">
             <div class="rc-logo">🎓</div>
             <div>
-                <div class="rc-school-name">Londoni Secondary School</div>
+                <div class="rc-school-name">Londoni Primary School</div>
                 <div class="rc-school-sub">
                     P.O. Box 123, Dar es Salaam, Tanzania &nbsp;|&nbsp;
                     Tel: +255 22 000 0000 &nbsp;|&nbsp; info@londoniss.ac.tz
@@ -148,9 +141,7 @@
                     <th>{{ app()->getLocale() === 'sw' ? 'Somo' : 'Subject' }}</th>
                     <th>{{ app()->getLocale() === 'sw' ? 'Alama' : 'Marks' }}</th>
                     <th>{{ app()->getLocale() === 'sw' ? 'Daraja' : 'Grade' }}</th>
-                    @if($levelType === 'o_level')
-                    <th>{{ app()->getLocale() === 'sw' ? 'Pointi' : 'Points' }}</th>
-                    @endif
+                <th>{{ app()->getLocale() === 'sw' ? 'Pointi' : 'Points' }}</th>
                     <th>{{ app()->getLocale() === 'sw' ? 'Maelezo' : 'Remarks' }}</th>
                 </tr>
             </thead>
@@ -173,9 +164,7 @@
                         @else —
                         @endif
                     </td>
-                    @if($levelType === 'o_level')
-                    <td>{{ $result->grade_point ?? '—' }}</td>
-                    @endif
+                <td>{{ $result->grade_point ?? '—' }}</td>
                     <td style="color:#64748b; font-size:12px">
                         @php
                             $remarks = [
@@ -204,8 +193,8 @@
                     <span class="rss-val">{{ number_format($summary->average_marks, 1) }}%</span>
                 </div>
                 <div class="rss-item">
-                    <label>{{ app()->getLocale() === 'sw' ? 'Divisheni' : 'Division' }}</label>
-                    <span class="rss-val div-{{ $summary->division }}">{{ $summary->division }}</span>
+                    <label>{{ app()->getLocale() === 'sw' ? 'Kiwango' : 'Performance Level' }}</label>
+                    <span class="rss-val pl-{{ $summary->division }}">{{ $summary->division }}</span>
                 </div>
                 <div class="rss-item">
                     <label>{{ app()->getLocale() === 'sw' ? 'Nafasi' : 'Position' }}</label>

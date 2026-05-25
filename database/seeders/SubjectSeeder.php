@@ -9,47 +9,29 @@ class SubjectSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->command->info('📚 Inaunda masomo...');
+        $this->command->info('📚 Inaunda masomo ya shule ya msingi...');
 
-        // ── O-LEVEL SUBJECTS ──────────────────────────────────────────
-        $oLevel = [
-            ['name' => 'Kiswahili',           'name_sw' => 'Kiswahili',             'code' => 'KSW',  'is_core' => true],
-            ['name' => 'English',             'name_sw' => 'Kiingereza',            'code' => 'ENG',  'is_core' => true],
-            ['name' => 'Mathematics',         'name_sw' => 'Hisabati',             'code' => 'MTH',  'is_core' => true],
-            ['name' => 'Physics',             'name_sw' => 'Fizikia',              'code' => 'PHY',  'is_core' => false],
-            ['name' => 'Chemistry',           'name_sw' => 'Kemia',                'code' => 'CHM',  'is_core' => false],
-            ['name' => 'Biology',             'name_sw' => 'Biolojia',             'code' => 'BIO',  'is_core' => false],
-            ['name' => 'Geography',           'name_sw' => 'Jiografia',            'code' => 'GEO',  'is_core' => false],
-            ['name' => 'Civics',              'name_sw' => 'Uraia',                'code' => 'CIV',  'is_core' => false],
-            ['name' => 'History and Ethics',  'name_sw' => 'Historia na Maadili',  'code' => 'HIS',  'is_core' => false],
-            ['name' => 'French',              'name_sw' => 'Kifaransa',            'code' => 'FRN',  'is_core' => false],
-            ['name' => 'Literature',          'name_sw' => 'Fasihi',               'code' => 'LIT',  'is_core' => false],
-            ['name' => 'Bookkeeping',         'name_sw' => 'Kuhifadhi Hesabu',     'code' => 'BKP',  'is_core' => false],
-            ['name' => 'Commerce',            'name_sw' => 'Biashara',             'code' => 'COM',  'is_core' => false],
+        $subjects = [
+            // Core Subjects (Masomo ya Msingi)
+            ['name' => 'Kiswahili',              'name_sw' => 'Kiswahili',             'code' => 'KSW',  'is_core' => true],
+            ['name' => 'English',                'name_sw' => 'Kiingereza',            'code' => 'ENG',  'is_core' => true],
+            ['name' => 'Mathematics',            'name_sw' => 'Hisabati',             'code' => 'MTH',  'is_core' => true],
+            ['name' => 'Science and Technology', 'name_sw' => 'Sayansi na Teknolojia', 'code' => 'SNT',  'is_core' => true],
+            ['name' => 'Social Studies',         'name_sw' => 'Maarifa ya Jamii',     'code' => 'SST',  'is_core' => true],
+            ['name' => 'Civics and Moral',       'name_sw' => 'Uraia na Maadili',     'code' => 'CIV',  'is_core' => true],
+
+            // Optional Subjects (Masomo ya Hiari)
+            ['name' => 'Vocational Skills',      'name_sw' => 'Stadi za Kazi',        'code' => 'VSK',  'is_core' => false],
+            ['name' => 'Physical Education',     'name_sw' => 'Michezo',              'code' => 'PHE',  'is_core' => false],
+            ['name' => 'Creative Arts',         'name_sw' => 'Sanaa ya Ubunifu',     'code' => 'CAR',  'is_core' => false],
+            ['name' => 'French',                 'name_sw' => 'Kifaransa',            'code' => 'FRN',  'is_core' => false],
+            ['name' => 'ICT',                    'name_sw' => 'Teknolojia ya Habari', 'code' => 'ICT',  'is_core' => false],
         ];
 
-        foreach ($oLevel as $s) {
-            Subject::create(array_merge($s, ['level_type' => 'o_level']));
+        foreach ($subjects as $subject) {
+            Subject::create($subject);
         }
 
-        // ── A-LEVEL SUBJECTS ──────────────────────────────────────────
-        $aLevel = [
-            ['name' => 'Advanced Mathematics',  'name_sw' => 'Hisabati ya Juu',      'code' => 'AMTH', 'is_core' => false],
-            ['name' => 'Advanced Physics',       'name_sw' => 'Fizikia ya Juu',       'code' => 'APHY', 'is_core' => false],
-            ['name' => 'Advanced Chemistry',     'name_sw' => 'Kemia ya Juu',         'code' => 'ACHM', 'is_core' => false],
-            ['name' => 'Advanced Biology',       'name_sw' => 'Biolojia ya Juu',      'code' => 'ABIO', 'is_core' => false],
-            ['name' => 'Advanced Geography',     'name_sw' => 'Jiografia ya Juu',     'code' => 'AGEO', 'is_core' => false],
-            ['name' => 'Advanced History',       'name_sw' => 'Historia ya Juu',      'code' => 'AHIS', 'is_core' => false],
-            ['name' => 'Advanced Kiswahili',     'name_sw' => 'Kiswahili cha Juu',    'code' => 'AKSW', 'is_core' => false],
-            ['name' => 'Advanced Economics',     'name_sw' => 'Uchumi wa Juu',        'code' => 'AECO', 'is_core' => false],
-            ['name' => 'Advanced French',        'name_sw' => 'Kifaransa cha Juu',    'code' => 'AFRN', 'is_core' => false],
-            ['name' => 'General Studies',        'name_sw' => 'Maarifa ya Jumla',     'code' => 'GS',   'is_core' => true],
-        ];
-
-        foreach ($aLevel as $s) {
-            Subject::create(array_merge($s, ['level_type' => 'a_level']));
-        }
-
-        $this->command->info('  ✓ Masomo 13 ya O-Level + 10 ya A-Level yameundwa');
+        $this->command->info('  ✓ Masomo 11 ya shule ya msingi yameundwa');
     }
 }

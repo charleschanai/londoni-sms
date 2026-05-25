@@ -27,8 +27,8 @@
         <h5 class="lsms-card-title">
             <i class="bi bi-grid-fill me-2"></i>
             {{ $class->name }}
-            <span class="ms-2 lsms-badge lsms-badge-{{ $class->level_type === 'o_level' ? 'green' : 'orange' }}">
-                {{ $class->level_type === 'o_level' ? 'O-Level' : 'A-Level' }}
+            <span class="ms-2 lsms-badge lsms-badge-green">
+                {{ app()->getLocale() === 'sw' ? 'Shule ya Msingi' : 'Primary School' }}
             </span>
         </h5>
         <span class="text-muted small">{{ $classStreams->count() }} {{ app()->getLocale() === 'sw' ? 'mikondo' : 'streams' }}</span>
@@ -41,9 +41,6 @@
                     <div class="stream-letter">{{ $stream->name }}</div>
                     <div class="stream-details">
                         <span class="stream-full-name">{{ $stream->full_name }}</span>
-                        @if($stream->combination)
-                            <span class="stream-combo">{{ strtoupper($stream->combination) }}</span>
-                        @endif
                     </div>
                 </div>
                 <div class="stream-card-stats">

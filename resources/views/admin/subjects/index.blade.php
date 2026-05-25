@@ -11,20 +11,13 @@
     </a>
 </div>
 
-@foreach($subjects as $levelType => $levelSubjects)
 <div class="lsms-card mb-4">
     <div class="lsms-card-header">
         <h5 class="lsms-card-title">
             <i class="bi bi-book-fill me-2"></i>
-            @if($levelType === 'o_level')
-                O-Level {{ app()->getLocale() === 'sw' ? 'Masomo' : 'Subjects' }}
-            @elseif($levelType === 'a_level')
-                A-Level {{ app()->getLocale() === 'sw' ? 'Masomo' : 'Subjects' }}
-            @else
-                {{ app()->getLocale() === 'sw' ? 'Masomo ya Ngazi Zote' : 'Both Levels Subjects' }}
-            @endif
-            <span class="ms-2 lsms-badge lsms-badge-{{ $levelType === 'o_level' ? 'green' : 'orange' }}">
-                {{ $levelSubjects->count() }}
+            {{ app()->getLocale() === 'sw' ? 'Masomo ya Shule ya Msingi' : 'Primary School Subjects' }}
+            <span class="ms-2 lsms-badge lsms-badge-green">
+                {{ $subjects->count() }}
             </span>
         </h5>
     </div>
@@ -43,7 +36,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($levelSubjects as $i => $subject)
+                    @foreach($subjects as $i => $subject)
                     <tr>
                         <td>{{ $i + 1 }}</td>
                         <td><span class="fw-600">{{ $subject->name }}</span></td>
@@ -74,7 +67,8 @@
                                 </a>
                                 <form method="POST" action="{{ route('admin.subjects.destroy', $subject) }}" class="d-inline"
                                       onsubmit="return confirm('{{ app()->getLocale() === 'sw' ? 'Futa somo hili?' : 'Delete this subject?' }}')">
-                                    @csrf @method('DELETE')
+                                    @csrf
+                                    @method('DELETE')
                                     <button type="submit" class="action-btn action-btn-danger">
                                         <i class="bi bi-trash-fill"></i>
                                     </button>
@@ -88,5 +82,4 @@
         </div>
     </div>
 </div>
-@endforeach
 @endsection

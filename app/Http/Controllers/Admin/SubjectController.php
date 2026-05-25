@@ -10,7 +10,7 @@ class SubjectController extends Controller
 {
     public function index()
     {
-        $subjects = Subject::withCount(['results', 'streams'])->get()->groupBy('level_type');
+        $subjects = Subject::withCount(['results', 'streams'])->get();
         return view('admin.subjects.index', compact('subjects'));
     }
 
@@ -25,7 +25,6 @@ class SubjectController extends Controller
             'name'       => 'required|string|max:100',
             'name_sw'    => 'required|string|max:100',
             'code'       => 'required|string|max:10|unique:subjects,code',
-            'level_type' => 'required|in:o_level,a_level,both',
             'is_core'    => 'boolean',
         ]);
 
@@ -46,7 +45,6 @@ class SubjectController extends Controller
             'name'       => 'required|string|max:100',
             'name_sw'    => 'required|string|max:100',
             'code'       => 'required|string|max:10|unique:subjects,code,' . $subject->id,
-            'level_type' => 'required|in:o_level,a_level,both',
             'is_core'    => 'boolean',
         ]);
 
