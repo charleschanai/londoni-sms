@@ -1152,6 +1152,49 @@ a { text-decoration: none; }
     box-shadow: 0 6px 24px rgba(0,0,0,0.4);
 }
 
+.welcome-header-info {
+    flex: 1 1 420px;
+    text-align: center;
+    min-width: 280px;
+    padding: 0 1rem;
+}
+.welcome-header-title {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f8fafc;
+    text-transform: uppercase;
+}
+.welcome-header-contact,
+.welcome-header-note {
+    margin: 0.15rem 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(0.95rem, 1.05vw, 1.1rem);
+    line-height: 1.4;
+}
+.welcome-header-note {
+    font-weight: 600;
+    color: #e0f2fe;
+}
+@media (max-width: 991px) {
+    .welcome-header {
+        padding: 18px 18px 12px;
+    }
+    .welcome-header-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+    .welcome-header-logo,
+    .welcome-header-info {
+        flex: 1 1 100%;
+    }
+    .welcome-header-logo {
+        justify-content: center;
+    }
+}
+
 /* Welcome v2: photo hero, bottom-left features, login modal */
 .welcome-logo-mark {
     position: fixed;

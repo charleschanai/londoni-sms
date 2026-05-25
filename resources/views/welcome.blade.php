@@ -19,14 +19,21 @@
 </head>
 <body class="welcome-body welcome-body-v2">
 
-    <!-- Official header: Gangilonga logo left, TAMISEMI logo right -->
+    <!-- Official header: Gangilonga logo left, TAMISEMI logo right, with central motto and email -->
     <div class="welcome-header">
         <div class="welcome-header-inner">
             <div class="welcome-header-logo welcome-header-logo-left">
                 <img src="{{ asset('images/school-logo.png') }}" alt="Gangilonga School Logo">
             </div>
+
+            <div class="welcome-header-info">
+                <p class="welcome-header-title">Motto: Elimu ya Ubora, Maadili na Uaminifu</p>
+                <p class="welcome-header-contact">Email: info@gangilonga.ac.tz</p>
+                <p class="welcome-header-note">TAMISEMI: Tunashirikiana kwa maendeleo ya elimu ya msingi na ustawi wa kizazi kijacho.</p>
+            </div>
+
             <div class="welcome-header-logo welcome-header-logo-right">
-                <img src="{{ asset('images/tamisemi.png') }}" alt="TAMISEMI">
+                <img src="{{ asset('images/tamisemi.png') }}" alt="TAMISEMI Logo">
             </div>
         </div>
     </div>
