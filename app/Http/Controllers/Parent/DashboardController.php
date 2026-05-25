@@ -95,7 +95,7 @@ class DashboardController extends Controller
             ]);
         }
 
-        $levelType = $child->stream?->schoolClass?->level_type ?? 'o_level';
+        $levelType = $child->stream?->schoolClass?->level ?? 1;
 
         // ── Summaries ─────────────────────────────────────────────
         $summaries     = ResultSummary::where('student_id',$child->id)->with('exam')->orderBy('created_at')->get();
@@ -213,8 +213,7 @@ class DashboardController extends Controller
         abort_unless($exam->is_published, 403);
         $results   = Result::where('student_id',$student->id)->where('exam_id',$exam->id)->with('subject')->get();
         $summary   = ResultSummary::where('student_id',$student->id)->where('exam_id',$exam->id)->first();
-        $levelType = $student->stream?->schoolClass?->level_type ?? 'o_level';
-        return view('parent.child-exam-results', compact('student','exam','results','summary','levelType'));
+        return view('parent.child-exam-results', compact('student','exam','results','summary'));
     }
 
     public function childReportCard(Student $student, Exam $exam)
@@ -223,8 +222,7 @@ class DashboardController extends Controller
         abort_unless($exam->is_published, 403);
         $results   = Result::where('student_id',$student->id)->where('exam_id',$exam->id)->with('subject')->get();
         $summary   = ResultSummary::where('student_id',$student->id)->where('exam_id',$exam->id)->first();
-        $levelType = $student->stream?->schoolClass?->level_type ?? 'o_level';
-        return view('parent.report-card', compact('student','exam','results','summary','levelType'));
+        return view('parent.report-card', compact('student','exam','results','summary'));
     }
 
     // ── ATTENDANCE ───────────────────────────────────────────────────

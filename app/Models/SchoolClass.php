@@ -7,19 +7,20 @@ use Illuminate\Database\Eloquent\Model;
 class SchoolClass extends Model
 {
     protected $table = 'classes';
-    protected $fillable = ['name', 'level', 'level_type'];
+    protected $fillable = ['name', 'level'];
 
     public function streams() { return $this->hasMany(Stream::class, 'class_id'); }
 
     public function getLocalNameAttribute(): string
     {
         $names = [
-            1 => ['en' => 'Form One',   'sw' => 'Kidato cha Kwanza'],
-            2 => ['en' => 'Form Two',   'sw' => 'Kidato cha Pili'],
-            3 => ['en' => 'Form Three', 'sw' => 'Kidato cha Tatu'],
-            4 => ['en' => 'Form Four',  'sw' => 'Kidato cha Nne'],
-            5 => ['en' => 'Form Five',  'sw' => 'Kidato cha Tano'],
-            6 => ['en' => 'Form Six',   'sw' => 'Kidato cha Sita'],
+            1 => ['en' => 'Standard One',   'sw' => 'Darasa la Kwanza'],
+            2 => ['en' => 'Standard Two',   'sw' => 'Darasa la Pili'],
+            3 => ['en' => 'Standard Three', 'sw' => 'Darasa la Tatu'],
+            4 => ['en' => 'Standard Four',  'sw' => 'Darasa la Nne'],
+            5 => ['en' => 'Standard Five',  'sw' => 'Darasa la Tano'],
+            6 => ['en' => 'Standard Six',   'sw' => 'Darasa la Sita'],
+            7 => ['en' => 'Standard Seven', 'sw' => 'Darasa la Saba'],
         ];
         $locale = app()->getLocale();
         return $names[$this->level][$locale] ?? $this->name;

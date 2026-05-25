@@ -7,21 +7,19 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        // Classes: Form 1-6
+        // Classes: Standard 1-7 (Primary School)
         Schema::create('classes', function (Blueprint $table) {
             $table->id();
-            $table->string('name'); // Form 1, Form 2, etc.
-            $table->integer('level'); // 1-6
-            $table->enum('level_type', ['o_level', 'a_level']);
+            $table->string('name'); // Standard One, Standard Two, etc.
+            $table->integer('level'); // 1-7
             $table->timestamps();
         });
 
-        // Streams: A-F for O-level, A-B for A-level
+        // Streams: A, B, C for primary school
         Schema::create('streams', function (Blueprint $table) {
             $table->id();
             $table->foreignId('class_id')->constrained()->onDelete('cascade');
-            $table->string('name'); // A, B, C, D, E, F
-            $table->enum('combination', ['general','science','business','arts','language','EGM','HKL','HGL','HGK'])->nullable();
+            $table->string('name'); // A, B, C
             $table->foreignId('academic_year_id')->constrained()->onDelete('cascade');
             $table->foreignId('class_teacher_id')->nullable()->constrained('users')->onDelete('set null');
             $table->timestamps();

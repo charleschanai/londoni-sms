@@ -12,7 +12,6 @@ return new class extends Migration {
             $table->string('name');
             $table->string('name_sw'); // Swahili name
             $table->string('code')->unique();
-            $table->enum('level_type', ['o_level', 'a_level', 'both'])->default('o_level');
             $table->boolean('is_core')->default(false); // compulsory subject
             $table->timestamps();
         });

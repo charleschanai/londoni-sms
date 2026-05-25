@@ -15,15 +15,21 @@
         <!-- Left Panel — School Branding -->
         <div class="auth-left d-none d-lg-flex">
             <div class="auth-left-content">
-                <div class="auth-school-logo">
-                    <div class="auth-logo-icon"><i class="bi bi-mortarboard-fill"></i></div>
+                <div class="auth-headline">
+                    <div class="auth-brand-row">
+                        <div class="auth-brand-logo">
+                            <img src="{{ asset('images/school-logo.png') }}" alt="Gangilonga Logo">
+                        </div>
+                        <div class="auth-brand-logo">
+                            <img src="{{ asset('images/tamisemi.png') }}" alt="TAMISEMI Logo">
+                        </div>
+                    </div>
+                    <h1 class="auth-school-name">Gangilonga<br>English Medium</h1>
+                    <p class="auth-school-name-sub">Pre & Primary School</p>
+                    <p class="auth-header-motto">Elimu ya Ubora, Maadili na Uaminifu</p>
+                    <p class="auth-header-contact">Email: info@gangilonga.ac.tz</p>
+                    <p class="auth-header-note">TAMISEMI: Tunashirikiana kwa maendeleo ya elimu ya msingi na ustawi wa kizazi kijacho.</p>
                 </div>
-                <h1 class="auth-school-name">Londoni<br>Secondary School</h1>
-                <p class="auth-tagline">
-                    {{ app()->getLocale() === 'sw'
-                        ? 'Elimu bora kwa mustakabali mkubwa'
-                        : 'Excellence in Education for a Brighter Future' }}
-                </p>
                 <div class="auth-stats">
                     <div class="auth-stat">
                         <span class="stat-num">O & A</span>
@@ -59,8 +65,14 @@
             <div class="auth-form-container">
                 <!-- Mobile Logo -->
                 <div class="auth-mobile-logo d-lg-none">
-                    <div class="auth-logo-icon-sm"><i class="bi bi-mortarboard-fill"></i></div>
-                    <span>Londoni Secondary School</span>
+                    <div class="auth-mobile-brand">
+                        <img src="{{ asset('images/school-logo.png') }}" alt="Gangilonga Logo">
+                        <img src="{{ asset('images/tamisemi.png') }}" alt="TAMISEMI Logo">
+                    </div>
+                    <div class="auth-mobile-brand-text">
+                        <span>Gangilonga English Medium</span>
+                        <small>Elimu ya Ubora, Maadili na Uaminifu</small>
+                    </div>
                 </div>
 
                 @yield('auth-content')

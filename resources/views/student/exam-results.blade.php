@@ -29,7 +29,7 @@
             <div class="stat-card-icon"><i class="bi bi-award-fill"></i></div>
             <div class="stat-card-body">
                 <span class="stat-num">{{ $summary->division }}</span>
-                <span class="stat-label">{{ app()->getLocale() === 'sw' ? 'Divisheni' : 'Division' }}</span>
+                <span class="stat-label">{{ app()->getLocale() === 'sw' ? 'Kiwango' : 'Level' }}</span>
             </div>
         </div>
     </div>
@@ -47,7 +47,7 @@
             <div class="stat-card-icon"><i class="bi bi-star-fill"></i></div>
             <div class="stat-card-body">
                 <span class="stat-num">{{ $summary->best7_points }}</span>
-                <span class="stat-label">{{ app()->getLocale() === 'sw' ? 'Pointi (7 Bora)' : 'Points (Best 7)' }}</span>
+                <span class="stat-label">{{ app()->getLocale() === 'sw' ? 'Pointi' : 'Points' }}</span>
             </div>
         </div>
     </div>
@@ -98,23 +98,26 @@
                             @else —
                             @endif
                         </td>
-                        @if($levelType === 'o_level')
                         <td>{{ $result->grade_point ?? '—' }}</td>
-                        @endif
-                        <td>
+                        <td style="color:#64748b;font-size:12px">
                             @php
-                                $rem = ['A'=>(app()->getLocale()==='sw'?'Bora Sana':'Excellent'),'B'=>(app()->getLocale()==='sw'?'Nzuri Sana':'Very Good'),'C'=>(app()->getLocale()==='sw'?'Wastani':'Average'),'D'=>(app()->getLocale()==='sw'?'Hafifu':'Below Average'),'E'=>'Weak','S'=>'Subsidiary','F'=>(app()->getLocale()==='sw'?'Imefeli':'Fail')];
+                                $remarks = [
+                                    'A' => (app()->getLocale() === 'sw' ? 'Bora Sana' : 'Excellent'),
+                                    'B' => (app()->getLocale() === 'sw' ? 'Nzuri Sana' : 'Very Good'),
+                                    'C' => (app()->getLocale() === 'sw' ? 'Nzuri' : 'Good'),
+                                    'D' => (app()->getLocale() === 'sw' ? 'Wastani' : 'Satisfactory'),
+                                    'F' => (app()->getLocale() === 'sw' ? 'Imefeli' : 'Fail'),
+                                ];
+                                echo $remarks[$result->grade] ?? '—';
                             @endphp
-                            <span class="text-muted small">{{ $rem[$result->grade] ?? '—' }}</span>
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="6" class="text-center py-4">
-                        <div class="empty-state">
-                            <i class="bi bi-inbox"></i>
-                            <p>{{ app()->getLocale() === 'sw' ? 'Hakuna alama zilizoingizwa.' : 'No marks entered yet.' }}</p>
-                        </div>
-                    </td></tr>
+                    <tr>
+                        <td colspan="6" class="text-center py-4 text-muted">
+                            {{ app()->getLocale() === 'sw' ? 'Hakuna matokeo bado.' : 'No results yet.' }}
+                        </td>
+                    </tr>
                     @endforelse
                 </tbody>
             </table>

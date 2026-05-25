@@ -4,14 +4,19 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\{Exam, Result, ResultSummary, Notice};
-use App\Services\GradingService;
+use App\Services\{GradingService, AIService};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class DashboardController extends Controller
 {
-    public function __construct(protected GradingService $grading) {}
+    protected AIService $aiService;
+
+    public function __construct(protected GradingService $grading, AIService $aiService)
+    {
+        $this->aiService = $aiService;
+    }
 
     // ─────────────────────────────────────────────────────────────────
     // DASHBOARD
@@ -21,7 +26,6 @@ class DashboardController extends Controller
         $student   = auth()->user()->student;
         if (!$student) abort(404);
         $student->load(['stream.schoolClass','stream.subjects']);
-        $levelType = $student->stream?->schoolClass?->level_type ?? 'o_level';
 
         $publishedExams = Exam::where('is_published',true)->latest()->get();
         $summaries      = ResultSummary::where('student_id',$student->id)->with('exam')->orderBy('created_at')->get();
@@ -89,7 +93,7 @@ class DashboardController extends Controller
 
         // Goals
         $goals = session('student_goals_'.$student->id, [
-            ['id'=>1,'title'=> app()->getLocale()==='sw' ? 'Pata Division I' : 'Achieve Division I','done'=>false],
+            ['id'=>1,'title'=> app()->getLocale()==='sw' ? 'Pata Grade A' : 'Achieve Grade A','done'=>false],
         ]);
 
         // Assignments from teachers
@@ -104,14 +108,20 @@ class DashboardController extends Controller
         $subjectLabels = $latestResults->take(8)->map(fn($r) => app()->getLocale()==='sw' ? $r->subject->name_sw : $r->subject->name)->toArray();
         $subjectMarks  = $latestResults->take(8)->pluck('marks')->toArray();
 
+        // AI Prediction
+        $aiPrediction = null;
+        if ($student) {
+            $aiPrediction = $this->aiService->predictStudentPerformance($student->id);
+        }
+
         return view('student.dashboard', compact(
-            'student','levelType','publishedExams','summaries','latestSummary',
+            'student','publishedExams','summaries','latestSummary',
             'latestResults','bestSubject','worstSubject','trend',
             'passedCount','failedCount','streamTotal',
             'top10','mostImproved','alerts','timetable',
             'attendance','goals','assignments','notices',
             'chartLabels','chartAvgs','chartDivs',
-            'subjectLabels','subjectMarks'
+            'subjectLabels','subjectMarks','aiPrediction'
         ));
     }
 
@@ -131,8 +141,7 @@ class DashboardController extends Controller
         abort_unless($exam->is_published, 403);
         $results   = Result::where('student_id',$student->id)->where('exam_id',$exam->id)->with('subject')->orderBy('subject_id')->get();
         $summary   = ResultSummary::where('student_id',$student->id)->where('exam_id',$exam->id)->first();
-        $levelType = $student->stream?->schoolClass?->level_type ?? 'o_level';
-        return view('student.exam-results', compact('student','exam','results','summary','levelType'));
+        return view('student.exam-results', compact('student','exam','results','summary'));
     }
 
     public function reportCard(Exam $exam)
@@ -141,8 +150,7 @@ class DashboardController extends Controller
         abort_unless($exam->is_published, 403);
         $results   = Result::where('student_id',$student->id)->where('exam_id',$exam->id)->with('subject')->orderBy('subject_id')->get();
         $summary   = ResultSummary::where('student_id',$student->id)->where('exam_id',$exam->id)->first();
-        $levelType = $student->stream?->schoolClass?->level_type ?? 'o_level';
-        return view('student.report-card', compact('student','exam','results','summary','levelType'));
+        return view('student.report-card', compact('student','exam','results','summary'));
     }
 
     // ─────────────────────────────────────────────────────────────────
@@ -256,7 +264,7 @@ class DashboardController extends Controller
                     'icon'    => 'bi-award-fill',
                     'color'   => '#2563eb',
                     'title'   => app()->getLocale()==='sw' ? 'Matokeo Mapya' : 'New Results Available',
-                    'message' => $exam->local_name.' — Div '.$sum->division.' | '.number_format($sum->average_marks,1).'%',
+                    'message' => $exam->local_name.' — '.$sum->division.' | '.number_format($sum->average_marks,1).'%',
                     'time'    => $exam->updated_at->diffForHumans(),
                     'read'    => false,
                 ];
@@ -430,13 +438,13 @@ class DashboardController extends Controller
             $alerts[] = ['type'=>'warning','icon'=>'bi-arrow-down-circle-fill',
                 'message'=>$sw ? 'Matokeo yako yanashuka. Jifunze zaidi!' : 'Your performance is declining. Study more!'];
         }
-        if ($latestSummary?->division==='0') {
+        if ($latestSummary && in_array($latestSummary->division,['Fail'])) {
             $alerts[] = ['type'=>'danger','icon'=>'bi-x-octagon-fill',
-                'message'=>$sw ? 'Umepata Division Zero. Unahitaji msaada wa haraka!' : 'Division Zero. Seek urgent academic support!'];
+                'message'=>$sw ? 'Umefeli. Unahitaji msaada wa haraka!' : 'Failed. Seek urgent academic support!'];
         }
-        if ($latestSummary && in_array($latestSummary->division,['I','II'])) {
+        if ($latestSummary && in_array($latestSummary->division,['Distinction', 'Merit'])) {
             $alerts[] = ['type'=>'success','icon'=>'bi-star-fill',
-                'message'=>$sw ? "Hongera! Umepata Division {$latestSummary->division}. Endelea hivyo!" : "Congratulations! Division {$latestSummary->division}. Keep it up!"];
+                'message'=>$sw ? "Hongera! Umepata {$latestSummary->division}. Endelea hivyo!" : "Congratulations! {$latestSummary->division}. Keep it up!"];
         }
         return $alerts;
     }
@@ -445,8 +453,8 @@ class DashboardController extends Controller
     {
         $sw = app()->getLocale()==='sw';
         $badges = [];
-        if ($latestSummary?->division === 'I') {
-            $badges[] = ['icon'=>'🏆','title'=>$sw?'Bingwa wa Darasa':'Class Champion','color'=>'#f59e0b','desc'=>$sw?'Umepata Division I':'Achieved Division I'];
+        if ($latestSummary?->division === 'Distinction') {
+            $badges[] = ['icon'=>'🏆','title'=>$sw?'Bingwa wa Darasa':'Class Champion','color'=>'#f59e0b','desc'=>$sw?'Umepata Distinction':'Achieved Distinction'];
         }
         if ($latestSummary?->position === 1) {
             $badges[] = ['icon'=>'🥇','title'=>$sw?'Kwanza Darasani':'Top of Class','color'=>'#eab308','desc'=>$sw?'Nafasi ya 1 darasani':'Ranked #1 in class'];
@@ -461,8 +469,8 @@ class DashboardController extends Controller
                 $badges[] = ['icon'=>'📈','title'=>$sw?'Inaboresha':'Consistent Improver','color'=>'#22c55e','desc'=>$sw?'Unaboresha kila wakati':'Improving every exam'];
             }
         }
-        if ($latestSummary && $latestSummary->average_marks >= 75) {
-            $badges[] = ['icon'=>'⭐','title'=>$sw?'Mwanafunzi Bora':'Excellence Award','color'=>'#3b82f6','desc'=>$sw?'Wastani 75%+':'Average above 75%'];
+        if ($latestSummary && $latestSummary->average_marks >= 81) {
+            $badges[] = ['icon'=>'⭐','title'=>$sw?'Mwanafunzi Bora':'Excellence Award','color'=>'#3b82f6','desc'=>$sw?'Wastani 81%+':'Average above 81%'];
         }
         if ($summaries->count() >= 5) {
             $badges[] = ['icon'=>'📚','title'=>$sw?'Mwanafunzi Makini':'Dedicated Student','color'=>'#7c3aed','desc'=>$sw?'Amefanya mitihani 5+':'Completed 5+ exams'];

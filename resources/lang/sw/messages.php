@@ -35,11 +35,11 @@ return [
     'student_promoted'      => 'Mwanafunzi amepandishwa darasa.',
 
     // Grading
-    'division'              => 'Divisheni',
+    'performance_level'      => 'Kiwango cha Utendaji',
     'grade'                 => 'Daraja',
     'position'              => 'Nafasi',
     'average'               => 'Wastani',
-    'best_seven'            => 'Masomo 7 Bora',
+    'subjects_taken'        => 'Masomo Aliyofanya',
 
     // Navigation
     'dashboard'             => 'Dashibodi',
@@ -57,6 +57,7 @@ return [
     'profile'               => 'Wasifu',
     'logout'                => 'Toka',
     'login'                 => 'Ingia',
+    'ai_predictions'        => 'Utabiri wa AI',
 
     // Forms
     'save'                  => 'Hifadhi',
@@ -70,7 +71,7 @@ return [
 
     // Report Card
     'report_card'           => 'Kadi ya Matokeo',
-    'school_name'           => 'Londoni Secondary School',
+    'school_name'           => 'Londoni Primary School',
     'academic_year'         => 'Mwaka wa Masomo',
     'term'                  => 'Muhula',
     'student_name'          => 'Jina la Mwanafunzi',
@@ -78,8 +79,20 @@ return [
     'class'                 => 'Darasa',
     'stream'                => 'Mkondo',
     'total'                 => 'Jumla',
-    'subjects_sat'          => 'Masomo Aliyofanya',
+    'subjects_taken'        => 'Masomo Aliyofanya',
     'class_teacher_comment' => 'Maoni ya Mwalimu Mkuu',
     'head_teacher_comment'  => 'Maoni ya Mkurugenzi',
     'next_term_begins'      => 'Muhula Unaofuata Unaanza',
+
+    // AI Features
+    'ai_prediction'         => 'Utabiri wa AI',
+    'performance_trend'     => 'Mwelekeo wa Utendaji',
+    'predicted_grade'       => 'Daraja Linalotarajiwa',
+    'confidence_level'      => 'Kiwango cha Hakika',
+    'class_analysis'        => 'Uchambuzi wa Darasa',
+    'weak_subjects'         => 'Masomo Dhaifu',
+    'strong_subjects'       => 'Masomo Imara',
+    'recommendations'       => 'Mapendekezo',
+    'at_risk_students'      => 'Wanafunzi Wenye Hatari',
+    'smart_timetable'       => 'Ratiba Mabunifu',
 ];

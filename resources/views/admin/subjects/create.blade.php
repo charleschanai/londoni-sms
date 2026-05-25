@@ -35,7 +35,7 @@
                         @error('name_sw')<div class="invalid-feedback-lsms">{{ $message }}</div>@enderror
                     </div>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-6">
                     <div class="form-group-lsms">
                         <label class="form-label-lsms">{{ app()->getLocale() === 'sw' ? 'Kanuni Fupi' : 'Subject Code' }} *</label>
                         <input type="text" name="code" value="{{ old('code') }}"
@@ -44,19 +44,7 @@
                         @error('code')<div class="invalid-feedback-lsms">{{ $message }}</div>@enderror
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="form-group-lsms">
-                        <label class="form-label-lsms">{{ app()->getLocale() === 'sw' ? 'Ngazi' : 'Level' }} *</label>
-                        <select name="level_type" class="form-select-lsms @error('level_type') is-invalid @enderror" required>
-                            <option value="">--</option>
-                            <option value="o_level" {{ old('level_type')==='o_level' ? 'selected' : '' }}>O-Level</option>
-                            <option value="a_level" {{ old('level_type')==='a_level' ? 'selected' : '' }}>A-Level</option>
-                            <option value="both"    {{ old('level_type')==='both'    ? 'selected' : '' }}>{{ app()->getLocale() === 'sw' ? 'Zote Mbili' : 'Both' }}</option>
-                        </select>
-                        @error('level_type')<div class="invalid-feedback-lsms">{{ $message }}</div>@enderror
-                    </div>
-                </div>
-                <div class="col-md-4 d-flex align-items-end pb-1">
+                <div class="col-md-6 d-flex align-items-end pb-1">
                     <label class="subject-check-label w-100">
                         <input type="checkbox" name="is_core" value="1" class="subject-check-input"
                                {{ old('is_core') ? 'checked' : '' }}>

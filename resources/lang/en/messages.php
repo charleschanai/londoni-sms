@@ -40,11 +40,11 @@ return [
     'student_promoted'      => 'Student promoted to new class.',
 
     // Grading
-    'division'              => 'Division',
+    'performance_level'      => 'Performance Level',
     'grade'                 => 'Grade',
     'position'              => 'Position',
     'average'               => 'Average',
-    'best_seven'            => 'Best 7 Subjects',
+    'subjects_taken'        => 'Subjects Taken',
 
     // Navigation
     'dashboard'             => 'Dashboard',
@@ -62,6 +62,7 @@ return [
     'profile'               => 'Profile',
     'logout'                => 'Logout',
     'login'                 => 'Login',
+    'ai_predictions'        => 'AI Predictions',
 
     // Forms
     'save'                  => 'Save',
@@ -75,7 +76,7 @@ return [
 
     // Report Card
     'report_card'           => 'Report Card',
-    'school_name'           => 'Londoni Secondary School',
+    'school_name'           => 'Londoni Primary School',
     'academic_year'         => 'Academic Year',
     'term'                  => 'Term',
     'student_name'          => 'Student Name',
@@ -83,8 +84,20 @@ return [
     'class'                 => 'Class',
     'stream'                => 'Stream',
     'total'                 => 'Total',
-    'subjects_sat'          => 'Subjects Sat',
+    'subjects_taken'        => 'Subjects Taken',
     'class_teacher_comment' => "Class Teacher's Comment",
     'head_teacher_comment'  => "Head Teacher's Comment",
     'next_term_begins'      => 'Next Term Begins',
+
+    // AI Features
+    'ai_prediction'         => 'AI Prediction',
+    'performance_trend'     => 'Performance Trend',
+    'predicted_grade'       => 'Predicted Grade',
+    'confidence_level'      => 'Confidence Level',
+    'class_analysis'        => 'Class Analysis',
+    'weak_subjects'         => 'Weak Subjects',
+    'strong_subjects'       => 'Strong Subjects',
+    'recommendations'       => 'Recommendations',
+    'at_risk_students'      => 'At-Risk Students',
+    'smart_timetable'      => 'Smart Timetable',
 ];

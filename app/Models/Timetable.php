@@ -74,17 +74,18 @@ class Timetable extends Model
         ];
     }
 
-    // Available period slots for selection
+    // Available period slots for selection (Primary School Schedule)
     public static function periodSlots(): array
     {
         return [
-            ['start' => '07:30', 'end' => '08:30', 'label' => '07:30 – 08:30'],
-            ['start' => '08:30', 'end' => '09:30', 'label' => '08:30 – 09:30'],
-            ['start' => '09:30', 'end' => '10:30', 'label' => '09:30 – 10:30'],
-            ['start' => '11:00', 'end' => '12:00', 'label' => '11:00 – 12:00 (after break)'],
-            ['start' => '12:00', 'end' => '13:00', 'label' => '12:00 – 13:00'],
-            ['start' => '14:00', 'end' => '15:00', 'label' => '14:00 – 15:00 (after lunch)'],
-            ['start' => '15:00', 'end' => '16:00', 'label' => '15:00 – 16:00'],
+            ['start' => '07:30', 'end' => '08:10', 'label' => '07:30 – 08:10 (Period 1)'],
+            ['start' => '08:10', 'end' => '08:50', 'label' => '08:10 – 08:50 (Period 2)'],
+            ['start' => '08:50', 'end' => '09:30', 'label' => '08:50 – 09:30 (Period 3)'],
+            ['start' => '09:30', 'end' => '10:10', 'label' => '09:30 – 10:10 (Period 4)'],
+            ['start' => '10:30', 'end' => '11:10', 'label' => '10:30 – 11:10 (Period 5 - after break)'],
+            ['start' => '11:10', 'end' => '11:50', 'label' => '11:10 – 11:50 (Period 6)'],
+            ['start' => '12:00', 'end' => '12:40', 'label' => '12:00 – 12:40 (Period 7 - after lunch)'],
+            ['start' => '12:40', 'end' => '13:20', 'label' => '12:40 – 13:20 (Period 8)'],
         ];
     }
 }

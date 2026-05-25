@@ -307,7 +307,7 @@ $currentTotalMin = $currentHour * 60 + $currentMin;
         </div>
         <div class="sd-bs-item">
             <span class="sd-bs-val">{{ $div }}</span>
-            <span class="sd-bs-lbl">Division</span>
+            <span class="sd-bs-lbl">{{ $sw ? 'Kiwango' : 'Level' }}</span>
         </div>
         <div class="sd-bs-item">
             <span class="sd-bs-val">{{ $pos }}/{{ $streamTotal }}</span>
@@ -350,12 +350,15 @@ $currentTotalMin = $currentHour * 60 + $currentMin;
 
     <div class="sd-stat sd-stat-green">
         <div class="sd-stat-icon"><i class="bi bi-award-fill"></i></div>
-        <span class="sd-stat-val">{{ $div !== '—' ? 'Div '.$div : '—' }}</span>
-        <span class="sd-stat-lbl">{{ $sw ? 'Divisheni' : 'Division' }}</span>
+        <span class="sd-stat-val">{{ $div !== '—' ? $div : '—' }}</span>
+        <span class="sd-stat-lbl">{{ $sw ? 'Kiwango' : 'Level' }}</span>
         @if($latestSummary)
         <div class="sd-trend">
             {{ $latestSummary->exam->name ?? '' }}
         </div>
+        @endif
+        <div class="sd-stat-bg"><i class="bi bi-award-fill"></i></div>
+    </div>
         @endif
         <div class="sd-stat-bg"><i class="bi bi-award-fill"></i></div>
     </div>
@@ -420,6 +423,63 @@ $currentTotalMin = $currentHour * 60 + $currentMin;
                     {{ $sw ? 'Masomo Bora/Dhaifu' : 'Best & Worst Subject' }}
                 </h5>
             </div>
+            <div class="sd-card-body">
+                @if($bestSubject && $worstSubject)
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="sub-highlight best">
+                        <div class="sub-hl-label best">{{ $sw ? 'BORA ZAIDI' : 'BEST' }}</div>
+                        <div class="sub-hl-name">{{ $sw ? $bestSubject->subject->name_sw : $bestSubject->subject->name }}</div>
+                        <div class="sub-hl-marks best">{{ number_format($bestSubject->marks,1) }}%</div>
+                        <span class="gb gb-{{ $bestSubject->grade }}">{{ $bestSubject->grade }}</span>
+                    </div>
+                    <div class="sub-highlight worst">
+                        <div class="sub-hl-label worst">{{ $sw ? 'DHAIFU' : 'WORST' }}</div>
+                        <div class="sub-hl-name">{{ $sw ? $worstSubject->subject->name_sw : $worstSubject->subject->name }}</div>
+                        <div class="sub-hl-marks worst">{{ number_format($worstSubject->marks,1) }}%</div>
+                        <span class="gb gb-{{ $worstSubject->grade }}">{{ $worstSubject->grade }}</span>
+                    </div>
+                </div>
+                @else
+                <div class="text-center py-3 text-muted" style="font-size:13px">
+                    <i class="bi bi-info-circle me-1"></i>
+                    {{ $sw ? 'Hakuna matokeo bado.' : 'No results yet.' }}
+                </div>
+                @endif
+            </div>
+        </div>
+
+        {{-- AI Prediction Card --}}
+        @if($aiPrediction)
+        <div class="sd-card ai-prediction-card animate__animated animate__fadeInUp" data-aos="fade-up">
+            <div class="sd-card-head" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff">
+                <h5 class="sd-card-title" style="color:#fff">
+                    <i class="bi bi-robot"></i>
+                    {{ $sw ? 'Utabiri wa AI' : 'AI Prediction' }}
+                </h5>
+                <span class="sd-badge" style="background:rgba(255,255,255,.2);color:#fff">{{ $aiPrediction['confidence'] }}% {{ $sw ? 'Hakika' : 'Confidence' }}</span>
+            </div>
+            <div class="sd-card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                    <div style="text-align:center;padding:10px;background:#f0f9ff;border-radius:8px">
+                        <div style="font-size:11px;color:#64748b;margin-bottom:4px">{{ $sw ? 'Daraja Linalotarajiwa' : 'Predicted Grade' }}</div>
+                        <div style="font-size:24px;font-weight:800;color:#2563eb">{{ $aiPrediction['grade_prediction'] }}</div>
+                    </div>
+                    <div style="text-align:center;padding:10px;background:#f0fdf4;border-radius:8px">
+                        <div style="font-size:11px;color:#64748b;margin-bottom:4px">{{ $sw ? 'Mwelekeo' : 'Trend' }}</div>
+                        <div style="font-size:14px;font-weight:700;color:#16a34a">{{ $sw ? $aiPrediction['trend_sw'] : $aiPrediction['trend'] }}</div>
+                    </div>
+                </div>
+                <div style="padding:10px;background:#f8fafc;border-radius:8px;font-size:13px">
+                    <i class="bi bi-lightbulb me-2" style="color:#f59e0b"></i>
+                    {{ $sw ? $aiPrediction['prediction'] : $aiPrediction['prediction_en'] }}
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:#64748b">
+                    <i class="bi bi-info-circle me-1"></i>
+                    {{ $sw ? 'Wastani wa sasa:' : 'Current average:' }} {{ $aiPrediction['average'] }}% | {{ $sw ? 'Mitihani:' : 'Exams:' }} {{ $aiPrediction['total_exams'] }}
+                </div>
+            </div>
+        </div>
+        @endif
             <div class="sd-card-body">
                 @if($bestSubject && $worstSubject)
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">

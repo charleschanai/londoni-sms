@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Subject extends Model
 {
-    protected $fillable = ['name', 'name_sw', 'code', 'level_type', 'is_core'];
+    protected $fillable = ['name', 'name_sw', 'code', 'is_core'];
 
     protected $casts = ['is_core' => 'boolean'];
 
