@@ -1119,15 +1119,37 @@ a { text-decoration: none; }
 .welcome-body { background: #0f172a; color: #fff; }
 .welcome-body-v2 { padding-top: 0; }
 
-.welcome-official-strip {
+.welcome-header {
     position: relative;
     z-index: 220;
-    padding: 14px 16px 8px;
+    padding: 12px 24px;
     background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(15, 23, 42, 0.88) 55%, transparent 100%);
 }
-.welcome-official-inner {
+.welcome-header-inner {
     max-width: 1200px;
     margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.welcome-header-logo {
+    flex: 0 0 auto;
+}
+.welcome-header-logo img {
+    display: block;
+    width: clamp(50px, 8vw, 90px);
+    height: auto;
+    object-fit: contain;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 8px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.welcome-header-logo img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.4);
 }
 
 /* Welcome v2: photo hero, bottom-left features, login modal */

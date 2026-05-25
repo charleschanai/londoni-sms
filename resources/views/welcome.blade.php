@@ -19,10 +19,15 @@
 </head>
 <body class="welcome-body welcome-body-v2">
 
-    <!-- Official strip: TAMISEMI + school identity -->
-    <div class="welcome-official-strip">
-        <div class="welcome-official-inner">
-            @include('partials.document-header-tz', ['sw' => false])
+    <!-- Official header: Gangilonga logo left, TAMISEMI logo right -->
+    <div class="welcome-header">
+        <div class="welcome-header-inner">
+            <div class="welcome-header-logo welcome-header-logo-left">
+                <img src="{{ asset('images/school-logo.png') }}" alt="Gangilonga School Logo">
+            </div>
+            <div class="welcome-header-logo welcome-header-logo-right">
+                <img src="{{ asset('images/tamisemi.png') }}" alt="TAMISEMI">
+            </div>
         </div>
     </div>
 
