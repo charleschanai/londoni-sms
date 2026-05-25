@@ -19,26 +19,32 @@
 </head>
 <body class="welcome-body welcome-body-v2">
 
-    <!-- Official header: Gangilonga logo left, TAMISEMI logo right, with central motto and email -->
-    <div class="welcome-header">
-        <div class="welcome-header-inner">
-            <div class="welcome-header-logo welcome-header-logo-left">
+    <!-- Welcome Banner with School Branding - Top Section -->
+    <div class="welcome-banner">
+        <div class="welcome-banner-content">
+            <div class="welcome-banner-logo">
                 <img src="{{ asset('images/school-logo.png') }}" alt="Gangilonga School Logo">
             </div>
 
-            <div class="welcome-header-info">
-                <p class="welcome-header-title">Motto: Elimu ya Ubora, Maadili na Uaminifu</p>
-                <p class="welcome-header-contact">Email: info@gangilonga.ac.tz</p>
-                <p class="welcome-header-note">TAMISEMI: Tunashirikiana kwa maendeleo ya elimu ya msingi na ustawi wa kizazi kijacho.</p>
+            <div class="welcome-banner-text">
+                <h2 class="welcome-banner-title">Karibu Gangilonga</h2>
+                <p class="welcome-banner-subtitle">Shule ya Kiingereza — Awali na Msingi</p>
+                <p class="welcome-banner-tagline">Mfumo wa kisasa wa shule — jamii yenye nguvu na mfumo salama.</p>
+                <div class="welcome-banner-info">
+                    <p><strong>Motto:</strong> Elimu ya Ubora, Maadili na Uaminifu</p>
+                    <p><strong>Email:</strong> info@gangilonga.ac.tz</p>
+                    <p class="welcome-banner-note"><strong>TAMISEMI:</strong> Tunashirikiana kwa maendeleo ya elimu ya msingi na ustawi wa kizazi kijacho.</p>
+                </div>
             </div>
 
-            <div class="welcome-header-logo welcome-header-logo-right">
+            <div class="welcome-banner-logo">
                 <img src="{{ asset('images/tamisemi.png') }}" alt="TAMISEMI Logo">
             </div>
         </div>
     </div>
 
-    <div class="welcome-lang" style="display: flex; align-items: center; gap: 16px;">
+    <!-- Clock and Language Switcher -->
+    <div class="welcome-top-bar">
         <span class="welcome-system-clock">
             <i class="bi bi-clock me-1"></i>
             <span class="lsms-live-clock" data-lsms-clock="datetime" data-show-seconds="true">{{ now()->timezone(config('app.timezone'))->format('D, d M Y, H:i:s') }}</span>
